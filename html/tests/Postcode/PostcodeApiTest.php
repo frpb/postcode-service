@@ -152,7 +152,7 @@ final class PostcodeApiTest extends WebTestCase
     #[DataProvider('provideInvalidLogins')]
     public function testAdminRequiresLogin(array $server): void
     {
-        $this->client->request('GET', '/admin', server: $server);
+        $this->client->request('GET', '/', server: $server);
 
         self::assertResponseStatusCodeSame(401);
     }
@@ -198,8 +198,8 @@ final class PostcodeApiTest extends WebTestCase
     private function upload(string $origin): void
     {
         $login = ['PHP_AUTH_USER' => 'admin', 'PHP_AUTH_PW' => 'test-password'];
-        $token = $this->client->request('GET', '/admin', server: $login)->filter('[name=_token]')->attr('value');
-        $this->client->request('POST', '/admin', ['_token' => $token], ['file' => new UploadedFile($this->file, 'raw.txt', test: true)], $login + ['HTTP_ORIGIN' => $origin, 'HTTP_REFERER' => $origin.'/']);
+        $token = $this->client->request('GET', '/', server: $login)->filter('[name=_token]')->attr('value');
+        $this->client->request('POST', '/', ['_token' => $token], ['file' => new UploadedFile($this->file, 'raw.txt', test: true)], $login + ['HTTP_ORIGIN' => $origin, 'HTTP_REFERER' => $origin.'/']);
     }
 
     private function writeFile(array $rows): void

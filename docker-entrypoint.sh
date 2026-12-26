@@ -9,7 +9,7 @@ if [ -z "$ADMIN_PASSWORD" ]; then
     fi
     ADMIN_PASSWORD=$(cat "$file")
     export ADMIN_PASSWORD
-    echo "Admin-Login fuer /admin: Benutzer admin, Passwort $ADMIN_PASSWORD"
+    echo "Admin-Login: Benutzer admin, Passwort $ADMIN_PASSWORD"
 fi
 
 exec docker-php-entrypoint "$@"

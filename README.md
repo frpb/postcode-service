@@ -23,7 +23,7 @@ Fehler haben die Form `{"error": "..."}`: 400 bei ungültigen Parametern, 503 vo
 
 ## Quartalsimport
 
-Unter `/admin` anmelden (Benutzer `admin`, Passwort siehe Container-Log) und die Rohdatei hochladen. Alternativ per Befehl:
+Auf der Startseite `/` anmelden (Benutzer `admin`, Passwort siehe Container-Log) und die Rohdatei hochladen. Alternativ per Befehl:
 
 ```
 php bin/console app:postcodes:import <Datei>
@@ -42,7 +42,7 @@ Optionale Umgebungsvariablen des Stacks:
 
 | Variable | Bedeutung |
 |---|---|
-| `ADMIN_PASSWORD` | Eigenes Passwort für `/admin` statt des erzeugten |
+| `ADMIN_PASSWORD` | Eigenes Passwort für die Admin-Seite statt des erzeugten |
 | `PORT` | Port auf dem Host, Standard 8095 |
 | `IMPORT_DIR` | Ordner auf dem Docker-Host, der im Container als `/import` für den Import per Befehl bereitsteht, Standard `/opt/postcodes-service/import` |
 

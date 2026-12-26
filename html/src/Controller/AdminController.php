@@ -19,13 +19,13 @@ final class AdminController extends AbstractController
     ) {
     }
 
-    #[Route('/admin', name: 'admin', methods: ['GET'])]
+    #[Route('/', name: 'admin', methods: ['GET'])]
     public function index(): Response
     {
         return $this->page();
     }
 
-    #[Route('/admin', name: 'admin_import', methods: ['POST'])]
+    #[Route('/', name: 'admin_import', methods: ['POST'])]
     public function import(Request $request): Response
     {
         $file = $request->files->get('file');
