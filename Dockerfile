@@ -18,5 +18,10 @@ RUN composer dump-autoload --no-dev --classmap-authoritative \
     && php bin/console cache:clear \
     && mkdir -p var/data
 
-# The SQLite database lives here
+# The SQLite database and the generated admin password live here
 VOLUME /app/var/data
+
+COPY docker-entrypoint.sh /usr/local/bin/app-entrypoint.sh
+ENTRYPOINT ["sh", "/usr/local/bin/app-entrypoint.sh"]
+# Setting ENTRYPOINT resets the CMD of the base image
+CMD ["--config", "/etc/frankenphp/Caddyfile", "--adapter", "caddyfile"]

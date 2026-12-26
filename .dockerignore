@@ -1,5 +1,6 @@
 *
 !html
+!docker-entrypoint.sh
 html/.phpunit.cache
 html/.env.local
 html/.env.local.php

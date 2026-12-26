@@ -2,11 +2,13 @@ services:
   postcodes:
     build: .
     image: postcodes-service
+    # Rebuild on every deployment, otherwise updates would keep using the old image
+    pull_policy: build
     restart: unless-stopped
     ports:
-      - "${PORT:-8080}:80"
+      - "${PORT:-8095}:80"
     environment:
-      # Empty: the admin page is locked
+      # Empty: a random password is created and shown in the container log
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
     volumes:
       - postcodes-data:/app/var/data

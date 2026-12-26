@@ -23,7 +23,7 @@ Fehler haben die Form `{"error": "..."}`: 400 bei ungültigen Parametern, 503 vo
 
 ## Quartalsimport
 
-Unter `/admin` anmelden (Benutzer `admin`, Passwort aus `ADMIN_PASSWORD`) und die Rohdatei hochladen. Alternativ per Befehl:
+Unter `/admin` anmelden (Benutzer `admin`, Passwort siehe Container-Log) und die Rohdatei hochladen. Alternativ per Befehl:
 
 ```
 php bin/console app:postcodes:import <Datei>
@@ -34,14 +34,16 @@ Enthält die neue Datei über 20 % weniger Einträge als bisher, bricht der Impo
 
 ## Portainer
 
-*Stacks → Add stack → Repository* wählen, die Adresse dieses Repositorys eintragen und den Stack starten. Der Service läuft dann auf Port 8080.
+*Stacks → Add stack → Repository* wählen, die Adresse dieses Repositorys eintragen und den Stack starten. Der Service läuft dann auf Port 8095.
+
+Das Admin-Passwort wird beim ersten Start erzeugt und steht im Log des Containers. Es bleibt bei Updates gleich.
 
 Optionale Umgebungsvariablen des Stacks:
 
 | Variable | Bedeutung |
 |---|---|
-| `ADMIN_PASSWORD` | Passwort für `/admin`. Ohne Passwort bleibt die Admin-Seite gesperrt. |
-| `PORT` | Port auf dem Host, Standard 8080 |
+| `ADMIN_PASSWORD` | Eigenes Passwort für `/admin` statt des erzeugten |
+| `PORT` | Port auf dem Host, Standard 8095 |
 | `IMPORT_DIR` | Ordner auf dem Docker-Host, der im Container als `/import` für den Import per Befehl bereitsteht, Standard `/opt/postcodes-service/import` |
 
 Die Datenbank liegt im Volume `postcodes-data` und übersteht Updates des Stacks.
