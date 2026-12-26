@@ -6,8 +6,10 @@ services:
     pull_policy: build
     restart: unless-stopped
     ports:
-      - "${PORT:-8095}:80"
+      - "${PORT:-8095}:${PORT:-8095}"
     environment:
+      # The same port inside the container and on the host
+      SERVER_NAME: "http://:${PORT:-8095}"
       # Empty: a random password is created and shown in the container log
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
     volumes:

@@ -43,7 +43,7 @@ Optionale Umgebungsvariablen des Stacks:
 | Variable | Bedeutung |
 |---|---|
 | `ADMIN_PASSWORD` | Eigenes Passwort für die Admin-Seite statt des erzeugten |
-| `PORT` | Port auf dem Host, Standard 8095 |
+| `PORT` | Port des Service, im Container und auf dem Host gleich, Standard 8095. Ein Reverse Proxy im selben Docker-Netzwerk erreicht ihn unter `http://plz-web:<PORT>`. |
 | `IMPORT_DIR` | Ordner auf dem Docker-Host, der im Container als `/import` für den Import per Befehl bereitsteht, Standard `/opt/postcodes-service/import` |
 
 Die Datenbank liegt im Volume `postcodes-data` und übersteht Updates des Stacks.
