@@ -1,0 +1,17 @@
+services:
+  postcodes:
+    build: .
+    image: postcodes-service
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    environment:
+      # Empty: the admin page is locked
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+    volumes:
+      - postcodes-data:/app/var/data
+      # Docker creates this folder on the host if it does not exist
+      - "${IMPORT_DIR:-/opt/postcodes-service/import}:/import:ro"
+
+volumes:
+  postcodes-data:

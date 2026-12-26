@@ -1,0 +1,10 @@
+*
+!html
+html/.phpunit.cache
+html/.env.local
+html/.env.local.php
+html/.env.*.local
+html/var
+html/vendor
+html/tests
+**/DFBASIC*.txt

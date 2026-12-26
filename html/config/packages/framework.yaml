@@ -1,0 +1,17 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Behind a reverse proxy in the local or Docker network: real client IP and HTTPS detection
+    trusted_proxies: private_ranges
+    trusted_headers: [x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-forwarded-port]
+
+    # Checks the Origin header, needs no session
+    csrf_protection:
+        stateless_token_ids: [admin_import]
+
+when@test:
+    framework:
+        test: true
+        cache:
+            app: cache.adapter.array

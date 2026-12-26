@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Postcodes-Service</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font: 1rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.5rem; }
+        label { display: block; margin: 1rem 0; }
+        input[type=file] { display: block; margin-top: .25rem; max-width: 100%; }
+        button { font: inherit; padding: .5rem 1.25rem; }
+        .message { padding: .75rem 1rem; border-left: 4px solid; }
+        .success { border-color: #2e7d32; }
+        .error { border-color: #c62828; }
+    </style>
+</head>
+<body>
+    <h1>Postleitzahlen importieren</h1>
+
+    {% if success %}<p class="message success" role="status">{{ success }}</p>{% endif %}
+    {% if error %}<p class="message error" role="alert">{{ error }}</p>{% endif %}
+
+    <p>Aktueller Bestand: {{ count|number_format(0, ',', '.') }} Einträge</p>
+
+    <form method="post" action="{{ path('admin_import') }}" enctype="multipart/form-data"
+          onsubmit="this.querySelector('button').disabled = true">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_import') }}">
+        <label>
+            Rohdatei (DATAFACTORY BASIC, .txt)
+            <input type="file" name="file" accept=".txt" required>
+        </label>
+        <label>
+            <input type="checkbox" name="force" value="1">
+            Import erzwingen, auch wenn die Datei deutlich weniger Einträge enthält als bisher
+        </label>
+        <button>Hochladen und importieren</button>
+    </form>
+</body>
+</html>

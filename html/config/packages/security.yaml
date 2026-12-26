@@ -1,0 +1,24 @@
+security:
+    # The only password comes from an environment variable, so there is nothing to hash
+    password_hashers:
+        Symfony\Component\Security\Core\User\InMemoryUser: plaintext
+
+    providers:
+        admin:
+            memory:
+                users:
+                    # An empty ADMIN_PASSWORD never matches: the admin page stays locked
+                    admin: { password: '%env(ADMIN_PASSWORD)%', roles: [ROLE_ADMIN] }
+
+    firewalls:
+        admin:
+            pattern: ^/admin
+            stateless: true
+            provider: admin
+            http_basic:
+                realm: Postcodes-Service
+            login_throttling:
+                max_attempts: 5
+
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
