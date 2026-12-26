@@ -1,5 +1,6 @@
 services:
   postcodes:
+    container_name: plz-web
     build: .
     # Always build from this repository, there is no image to pull
     pull_policy: build
