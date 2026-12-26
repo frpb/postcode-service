@@ -1,8 +1,7 @@
 services:
   postcodes:
     build: .
-    image: postcodes-service
-    # Rebuild on every deployment, otherwise updates would keep using the old image
+    # Always build from this repository, there is no image to pull
     pull_policy: build
     restart: unless-stopped
     ports:
